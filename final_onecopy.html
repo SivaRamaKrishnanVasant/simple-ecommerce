@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Website</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+    body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://cdn.pixabay.com/photo/2018/08/29/17/07/ecommerce-3640321_1280.jpg') no-repeat center center fixed; 
+            background-size: cover;
+            animation: slideBackground 2s linear infinite alternate; /* Animation properties */
+        }
+
+        @keyframes slideBackground {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 100% 0;
+            }
+        }
+
+
+        
+        .navbar {
+            background-color: rgba(51, 51, 51, 0.8);
+            color: white;
+            padding: 2px 0;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .navbar a:hover {
+            background-color:grey;
+        }
+        .navbar .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        .cart-icon #cart-item-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .cart {
+            position: fixed;
+            top: 10%;
+            right: 10%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ddd;
+            padding: 20px;
+            max-width: 300px;
+            z-index: 1000;
+            display: none;
+        }
+        .cart-item {
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .cart-item img {
+            width: 50px;
+            height: auto;
+            margin-right: 10px;
+        }
+        .cart-item .info {
+            flex: 1;
+        }
+        .cart-item .price {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .cart-item button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        .footer {
+            background-color: white(51, 51, 51, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+        .section {
+            padding: 60px;
+            text-align: center;
+            color: rgb(57, 20, 205);
+            display: none; /* Hide all sections initially */
+        }
+        .header, .products {
+            background: white(26, 188, 42, 0.8);
+        }
+        .header h1, .products h1 {
+            font-size: 50px;
+        }
+        .products {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .search-bar {
+            margin: 20px 0; /* Add margin to move the search bar down */
+        }
+        .search-bar input {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .product-cards {
+            display: flex;
+            overflow-x: auto;
+        }
+        .product-card {
+            background: white;
+            border: 1px solid #ddd;
+            margin: 10px;
+            padding: 20px;
+            text-align: center;
+            min-width: 200px;
+            flex-shrink: 0;
+        }
+        .product-card img {
+            width: 100%;
+            height: auto;
+        }
+        .product-card h3 {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        .product-card p {
+            color: #888;
+            font-size: 14px;
+        }
+        .product-card .price {
+            font-size: 22px;
+            color: #e74c3c;
+        }
+        .product-card button {
+            background-color: #1abc9c;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .product-card button:hover {
+            background-color: #16a085;
+        }
+        .product-card .actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        .payment-options {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+            text-align: left;
+        }
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5); 
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            text-align: left;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="#home" onclick="showSection('home')">Home</a>
+        <a href="#shop" onclick="showSection('shop')">Shop</a>
+        <a href="#about" onclick="showSection('about')">About</a>
+        <a href="#contact" onclick="showSection('contact')">Contact</a>
+        <span class="cart-icon" onclick="toggleCart()">
+            🛒 <span id="cart-item-count">0</span>
+        </span>
+    </div>
+    <div id="home" class="section header">
+        <h1>Welcome to Our E-Commerce Store - The BIG C</h1>
+        <p>Find the best products here</p>
+        <p>Happy Shopping!!!</p>
+    </div>
+    <div id="shop" class="section products">
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search products..." oninput="searchProducts()">
+        </div>
+        <div class="product-cards" id="product-cards">
+            <div class="product-card" data-product-name="Product 1">
+                <img src="product1.jpg" alt="Product 1">
+                <h3>Product 1</h3>
+                <p>Description of Product 1</p>
+                <div class="price">$10.00</div>
+                <div class="actions">
+                    <button onclick="addToCart('Product 1', 10.00)">Add to Cart</button>
+                    <button onclick="showPaymentOptions(this, 'Product 1', 10.00)">Buy</button>
+                </div>
+            </div>
+            <div class="product-card" data-product-name="Product 2">
+                <img src="product2.jpg" alt="Product 2">
+                <h3>Product 2</h3>
+                <p>Description of Product 2</p>
+                <div class="price">$20.00</div>
+                <div class="actions">
+                    <button onclick="addToCart('Product 2', 20.00)">Add to Cart</button>
+                    <button onclick="showPaymentOptions(this, 'Product 2', 20.00)">Buy</button>
+                </div>
+            </div>
+            <div class="product-card" data-product-name="Product 3">
+                <img src="product3.jpg" alt="Product 3">
+                <h3>Product 3</h3>
+                <p>Description of Product 3</p>
+                <div class="price">$30.00</div>
+                <div class="actions">
+                    <button onclick="addToCart('Product 3', 30.00)">Add to Cart</button>
+                    <button onclick="showPaymentOptions(this, 'Product 3', 30.00)">Buy</button>
+                </div>
+            
+            
+            </div>
+            <!-- Add more product cards as needed -->
+        </div>
+    </div>
+    <div id="about" class="section header">
+        <h1>About Us</h1>
+        <p>Information about the store BIG C</p>
+    </div>
+    <div id="contact" class="section header">
+        <h1>Contact Us</h1>
+        <p>Email: bigc@eshop.com</p>
+        <p>Phone: +91-9876543210</p>
+    </div>
+    <div class="footer">
+        <p>&copy; 2024 BIG C. All rights reserved.</p>
+    </div>
+    <div class="cart" id="cart">
+        <h2>Cart</h2>
+        <div id="cart-items"></div>
+        <div id="cart-total">Total: $0.00</div>
+        <button onclick="checkout()">Checkout</button>
+    </div>
+    <div id="buy-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Buy <span id="buy-modal-product-name"></span></h2>
+            <p>Price: <span id="buy-modal-product-price"></span></p>
+            <p>Select Payment Method:</p>
+            <form>
+                <h2>Select Payment Method</h2>
+                <select id="payment-method" onchange="showPaymentDetails()">
+                    <option value="">Select Payment Method</option>
+                    <option value="bank">Net Banking</option>
+                    <option value="card">Card</option>
+                    <option value="upi">UPI</option>
+                </select>
+        
+                <div id="bank-details">
+                    <h3>Enter Bank Details</h3>
+                    <input type="text" id="bank-name" placeholder="Bank Name"><br>
+                    <input type="text" id="account-number" placeholder="Account Number"><br>
+                    <input type="password" id="bank-password" placeholder="Password"><br>
+                </div>
+        
+                <div id="card-details">
+                    <h3>Enter Card Details</h3>
+                    <input type="text" id="card-number" placeholder="Card Number"><br>
+                    <input type="text" id="expiry-date" placeholder="Expiry Date (MM/YY)"><br>
+                    <input type="password" id="card-cvv" placeholder="CVV"><br>
+                </div>
+        
+                <div id="upi-details">
+                    <h3>Enter UPI ID</h3>
+                    <input type="text" id="upi-id" placeholder="UPI ID"><br>
+                </div>
+            </form>
+            <button onclick="confirmPurchase()">Confirm Purchase</button>
+        </div>
+    </div>
+    
+    <script>
+        let cart = [];
+
+function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(section => {
+        section.style.display = 'none';
+    });
+    document.getElementById(sectionId).style.display = 'block';
+}
+
+function searchProducts() {
+    let input = document.getElementById('search-input').value.toLowerCase();
+    let cards = document.querySelectorAll('.product-card');
+    cards.forEach(card => {
+        let productName = card.getAttribute('data-product-name').toLowerCase();
+        if (productName.includes(input)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+function addToCart(productName, price) {
+    let item = cart.find(item => item.name === productName);
+    if (item) {
+        item.quantity += 1;
+    } else {
+        cart.push({ name: productName, price: price, quantity: 1 });
+    }
+    updateCart();
+}
+
+function removeFromCart(productName) {
+    cart = cart.filter(item => item.name !== productName);
+    updateCart();
+}
+
+function updateCart() {
+    let cartItems = document.getElementById('cart-items');
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach(item => {
+        total += item.price * item.quantity;
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <div class="info">
+                    <strong>${item.name}</strong><br>
+                    <span>Quantity: ${item.quantity}</span>
+                </div>
+                <div class="price">$${(item.price * item.quantity).toFixed(2)}</div>
+                <button onclick="removeFromCart('${item.name}')">Remove</button>
+            </div>
+        `;
+    });
+    document.getElementById('cart-total').innerText = `Total: $${total.toFixed(2)}`;
+    document.getElementById('cart-item-count').innerText = cart.length;
+}
+
+function toggleCart() {
+    let cartElement = document.getElementById('cart');
+    if (cartElement.style.display === 'block') {
+        cartElement.style.display = 'none';
+    } else {
+        cartElement.style.display = 'block';
+    }
+}
+
+function checkout() {
+    alert('Proceeding to checkout...');
+}
+
+function showPaymentDetails() {
+            var paymentMethod = document.getElementById("payment-method").value;
+
+            document.getElementById("bank-details").style.display = "none";
+            document.getElementById("card-details").style.display = "none";
+            document.getElementById("upi-details").style.display = "none";
+
+            if (paymentMethod === "bank") {
+                document.getElementById("bank-details").style.display = "block";
+            } else if (paymentMethod === "card") {
+                document.getElementById("card-details").style.display = "block";
+            } else if (paymentMethod === "upi") {
+                document.getElementById("upi-details").style.display = "block";
+            }
+        }
+
+function closeModal() {
+    document.getElementById('buy-modal').style.display = 'none';
+}
+
+function confirmPurchase() {
+    let selectedPaymentOption = getSelectedPaymentOption();
+    if (!selectedPaymentOption) {
+        alert('Please select a payment option.');
+        return;
+    }
+    alert(`Purchase confirmed with ${selectedPaymentOption} ,order placed !!thank you for shopping with us `);
+    closeModal();
+}
+
+function getSelectedPaymentOption() {
+    let form = document.getElementById('payment-options-form');
+    let selectedOption = form.querySelector('input[name="payment"]:checked');
+    return selectedOption ? selectedOption.value : null;
+}
+
+// Initial display settings
+showSection('home');
+</script>
+</body>
+</html>

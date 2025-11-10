@@ -1,0 +1,16 @@
+# Python/Django
+__pycache__/
+*.py[cod]
+env/
+venv/
+.env
+*.sqlite3
+/media/
+*.log
+node_modules/
+*.pyc
+.DS_Store
+*.pot
+*.pyproj
+.idea/
+.vscode/
